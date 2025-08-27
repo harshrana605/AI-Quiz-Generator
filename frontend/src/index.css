@@ -1,0 +1,71 @@
+/* client/src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for a neon feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e; /* dark-bg */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #16213e; /* dark-card */
+  border-radius: 4px;
+  border: 1px solid #0ff; /* neon-blue */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0ff; /* neon-blue */
+  box-shadow: 0 0 5px #0ff;
+}
+
+/* Base styles for the glowing aesthetic */
+body {
+  @apply bg-dark-bg text-gray-100;
+  font-family: 'Space Mono', monospace; /* Consider a techy font */
+}
+
+/* Common button styles */
+.btn-neon {
+  @apply relative inline-block text-lg px-6 py-3 border-none rounded-lg cursor-pointer overflow-hidden transition-all duration-300 ease-in-out
+         bg-gradient-to-r from-neon-blue to-neon-purple text-white font-bold
+         bg-[length:200%_auto] animate-gradientPulse /* <-- FIX: Changed from animation-gradientPulse to animate-gradientPulse */
+         hover:from-neon-purple hover:to-neon-pink hover:shadow-neon-md shadow-neon-blue; /* Initial shadow */
+}
+
+.btn-neon:before {
+  content: '';
+  @apply absolute top-0 left-0 w-full h-full bg-gradient-to-r from-neon-blue to-neon-purple opacity-0 transition-opacity duration-300 ease-in-out;
+  mix-blend-mode: screen; /* For a glowing overlay effect */
+}
+
+.btn-neon:hover:before {
+  @apply opacity-75;
+}
+
+.input-neon {
+  @apply w-full p-3 rounded-md bg-dark-card border border-gray-600 text-white
+         focus:outline-none focus:border-neon-blue shadow-inner-neon shadow-transparent
+         transition-all duration-300 ease-in-out;
+}
+
+.input-neon:focus {
+  @apply shadow-neon-blue;
+}
+
+.card-neon {
+  @apply bg-dark-card border border-gray-700 rounded-lg p-6 shadow-lg shadow-gray-900
+         transition-all duration-300 ease-in-out;
+}
+
+.card-neon-hover:hover {
+  @apply border-neon-blue shadow-neon-md shadow-neon-blue;
+}
+
+.card-neon-selected {
+  @apply border-neon-green shadow-neon-md shadow-neon-green;
+}
